@@ -1,9 +1,9 @@
 {
-  "name": "codex-packx-expert",
+  "name": "xpert",
   "version": "0.1.0",
+  "description": "Packx + Codex expert agents for code analysis",
   "type": "module",
   "bin": {
-    "codex-packx-expert": "./bin/codex-packx-expert",
     "xpert": "./bin/xpert",
     "xpert-bundle": "./bin/xpert-bundle",
     "xpert-expert": "./bin/xpert-expert",

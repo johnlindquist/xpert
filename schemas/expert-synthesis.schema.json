@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": { "type": "string" },
+    "output_path": { "type": "string" },
+    "instructions_markdown": { "type": "string" },
+    "confidence": { "type": "number" },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "missing_context": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": ["title", "output_path", "instructions_markdown" ]
+}

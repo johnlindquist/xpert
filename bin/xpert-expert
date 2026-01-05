@@ -1,0 +1,4 @@
+#!/usr/bin/env bun
+// Inject "expert" as the first arg, then load CLI
+process.argv.splice(2, 0, "expert");
+await import("../src/cli.ts");

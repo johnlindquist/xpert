@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "role": { "type": "string" },
+    "summary": { "type": "string" },
+    "key_findings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file": { "type": "string" },
+          "location": { "type": "string" },
+          "excerpt": { "type": "string" }
+        },
+        "required": ["file", "location", "excerpt"]
+      }
+    },
+    "proposed_edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file": { "type": "string" },
+          "location": { "type": "string" },
+          "change": { "type": "string" }
+        },
+        "required": ["file", "location", "change"]
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "missing_context": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "url": { "type": "string" },
+          "note": { "type": "string" }
+        },
+        "required": ["url", "note"]
+      }
+    }
+  },
+  "required": ["role", "summary", "key_findings" ]
+}

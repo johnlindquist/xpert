@@ -1,0 +1,4 @@
+#!/usr/bin/env bun
+// Inject "solve" as the first arg, then load CLI
+process.argv.splice(2, 0, "solve");
+await import("../src/cli.ts");

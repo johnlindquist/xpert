@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "needs_revision": { "type": "boolean" },
+    "issues": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "revision_instructions": { "type": "string" }
+  },
+  "required": ["needs_revision", "issues", "revision_instructions"]
+}

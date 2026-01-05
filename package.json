@@ -1,0 +1,29 @@
+{
+  "name": "codex-packx-expert",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "codex-packx-expert": "./bin/codex-packx-expert",
+    "xpert": "./bin/xpert",
+    "xpert-bundle": "./bin/xpert-bundle",
+    "xpert-expert": "./bin/xpert-expert",
+    "xpert-solve": "./bin/xpert-solve",
+    "xpert-doctor": "./bin/xpert-doctor"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schemas"
+  ],
+  "scripts": {
+    "doctor": "bun run src/cli.ts doctor",
+    "bundle": "bun run src/cli.ts bundle",
+    "expert": "bun run src/cli.ts expert",
+    "solve": "bun run src/cli.ts solve",
+    "lint": "echo 'no lint configured'",
+    "test": "echo 'no tests configured'"
+  },
+  "devDependencies": {
+    "bun-types": "latest"
+  }
+}

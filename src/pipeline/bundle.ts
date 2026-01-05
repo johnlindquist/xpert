@@ -69,9 +69,9 @@ export async function runBundleStage(opts: BundleOptions): Promise<BundleResult>
     cwd: workspaceRoot,
     model: opts.model,
     search: opts.enableSearch ?? false,
-    sandbox: "read-only",
-    // Only allow writing to output directories, never to source files
-    additionalWritableDirs: [bundleDir, workDir],
+    // workspace-write allows writing to workspaceRoot; --add-dir extends that
+    // Note: read-only + add-dir does NOT work (add-dir is ignored in read-only mode)
+    sandbox: "workspace-write",
     approvals: "never",
     skipGitRepoCheck: opts.skipGitRepoCheck ?? true,
     outputSchemaPath: schema,

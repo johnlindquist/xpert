@@ -82,8 +82,7 @@ Add `--dump` to print the full expert instructions markdown.
 
 ## Safety defaults
 
-- **Read-only sandbox**: Codex cannot modify your source files
-- **Explicit writable dirs**: Only `.xpert/bundles/` and `.xpert/work/` are writable
+- **Workspace-write sandbox**: Codex can write to the workspace (required for bundle output)
 - **AGENTS.md disabled**: Local project instructions don't influence the analysis
 - **Secret detection**: Bundle stage rejects files with obvious secret patterns
 - **Auto-gitignore**: Automatically adds `.xpert` to `.gitignore` when run

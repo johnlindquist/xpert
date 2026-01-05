@@ -20,8 +20,9 @@
     "bundle": "bun run src/cli.ts bundle",
     "expert": "bun run src/cli.ts expert",
     "solve": "bun run src/cli.ts solve",
+    "smoke-test": "bun run scripts/smoke-test.ts",
     "lint": "echo 'no lint configured'",
-    "test": "echo 'no tests configured'"
+    "test": "bun run scripts/smoke-test.ts"
   },
   "devDependencies": {
     "bun-types": "latest"

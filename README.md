@@ -1,11 +1,11 @@
-# codex-packx-expert
+# xpert (codex-packx-expert)
 
-A Bun/TypeScript CLI that orchestrates **packx -> Codex expert agents** to produce:
+A Bun/TypeScript CLI that orchestrates **packx → Codex expert agents** to produce:
 
-1) An **expert-friendly, copy/paste-ready markdown bundle** in `./expert-bundles/<name>.md`
-2) A **single expert instruction file** in `./expert/<name>.md`
+1. An **expert-friendly, copy/paste-ready markdown bundle** in `.xpert/bundles/<name>.md`
+2. A **single expert instruction file** in `.xpert/plans/<name>.md`
 
-Designed for use from tools like Claude Code (clean stdout).
+Designed for use from tools like Claude Code (clean stdout, progress on stderr).
 
 ## Requirements
 
@@ -17,30 +17,32 @@ Designed for use from tools like Claude Code (clean stdout).
 
 ```bash
 bun install
+bun link    # Installs globally as `xpert`
 ```
 
 ## Commands
 
+All commands available as `xpert <cmd>` or `xpert-<cmd>`:
+
 ### Doctor
 
 ```bash
-bun run doctor
+xpert doctor
 ```
 
-Checks for `codex` and `packx`.
+Checks for `codex`, `packx`, and authentication.
 
 ### Bundle only
 
 ```bash
-codex-packx-expert bundle "Review the notes window focus logic"
+xpert bundle "Review the notes window focus logic"
 # or stdin
-cat prompt.md | codex-packx-expert bundle -
+cat prompt.md | xpert bundle -
 ```
 
-By default prints only:
-
+Output:
 ```
-OUTPUT_FILE_PATH: expert-bundles/<name>.md
+OUTPUT_FILE_PATH: .xpert/bundles/<name>.md
 ```
 
 Add `--dump` to print the whole bundle to stdout for copy/paste.
@@ -48,26 +50,51 @@ Add `--dump` to print the whole bundle to stdout for copy/paste.
 ### Expert only (from an existing bundle)
 
 ```bash
-codex-packx-expert expert --bundle expert-bundles/<name>.md "<same request>"
+xpert expert --bundle .xpert/bundles/<name>.md "<same request>"
 ```
 
-### End-to-end (bundle -> expert)
+### End-to-end (bundle → expert)
 
 ```bash
-codex-packx-expert solve "Review the notes window focus logic"
+xpert solve "Review the notes window focus logic"
 ```
 
-Outputs:
-
+Output:
 ```
-OUTPUT_FILE_PATH: expert/<name>.md
+OUTPUT_FILE_PATH: .xpert/plans/<name>.md
 ```
 
 Add `--dump` to print the full expert instructions markdown.
 
+## Options
+
+```
+--cd <dir>            Workspace root (default: .)
+--name <kebab>        Output name (default: derived from request)
+--model <model>       Codex model override
+--dump                Print generated markdown to stdout
+--dump-only           Print markdown only (no OUTPUT_FILE_PATH line)
+--raw-limit <n>       packx token cap (default: 47000)
+--concurrency <n>     Scout concurrency (default: 2)
+--iterations <n>      Audit/revision passes (default: 2)
+--no-search           Disable web search for docs-researcher
+```
+
 ## Safety defaults
 
-- Codex runs with `--sandbox workspace-write` and `--ask-for-approval never` by default.
-- Bundle stage enforces strong default excludes and rejects obvious secret patterns.
+- **Read-only sandbox**: Codex cannot modify your source files
+- **Explicit writable dirs**: Only `.xpert/bundles/` and `.xpert/work/` are writable
+- **AGENTS.md disabled**: Local project instructions don't influence the analysis
+- **Secret detection**: Bundle stage rejects files with obvious secret patterns
+- **Auto-gitignore**: Automatically adds `.xpert` to `.gitignore` when run
 
-Tune flags with `--help`.
+## Output structure
+
+```
+.xpert/
+├── bundles/    # Packx bundles (markdown)
+├── plans/      # Expert instruction files
+└── work/       # Temp files and sidecars
+```
+
+All output is gitignored by default.

@@ -23,5 +23,5 @@
       "items": { "type": "string" }
     }
   },
-  "required": ["bundle_path", "raw_packx_path", "packx_commands", "token_limit_raw"]
+  "required": ["bundle_path", "raw_packx_path", "bundle_title", "token_limit_raw", "packx_commands", "warnings", "secrets_excluded", "included_files"]
 }

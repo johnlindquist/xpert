@@ -15,5 +15,5 @@
       "items": { "type": "string" }
     }
   },
-  "required": ["title", "output_path", "instructions_markdown" ]
+  "required": ["title", "output_path", "instructions_markdown", "confidence", "warnings", "missing_context"]
 }
